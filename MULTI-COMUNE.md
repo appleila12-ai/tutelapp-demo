@@ -12,13 +12,13 @@ Un'unica app che serve più Comuni. Ogni Comune ha il suo link, il suo stemma, i
 | Ventimiglia (IM) | `<indirizzo-app>/ventimiglia` | `<indirizzo-app>/?comune=ventimiglia` |
 | Mediglia (MI) | `<indirizzo-app>/mediglia` | `<indirizzo-app>/?comune=mediglia` |
 
-**Comuni dimostrativi (20):** Lerici, Chiavari, Alba, Pinerolo, Lecco, Bassano del Grappa, Castelfranco Veneto, Rovereto, Carpi, Imola, Pontedera, Empoli, Frascati, Civitavecchia, Fano, Città di Castello, Battipaglia, Monopoli, Marsala, Olbia. Stanno in `frontend/src/config/comuni/demo/`, link `<indirizzo-app>/<slug>` (es. `/lerici`, `/citta-di-castello`). Sono enti reali che **non hanno aderito**: la pagina iniziale mostra "Versione dimostrativa" con l'avviso, la scritta "In collaborazione con" diventa "Esempio per", l'elenco li segna "demo" e l'anteprima WhatsApp dice "(versione dimostrativa)". I recapiti vengono dai siti ufficiali (settembre 2026) e vanno riverificati. Nessuno stemma ufficiale.
+**Comuni dimostrativi (34):** Lerici, Chiavari, Alba, Pinerolo, Lecco, Bassano del Grappa, Castelfranco Veneto, Rovereto, Carpi, Imola, Pontedera, Empoli, Frascati, Civitavecchia, Fano, Città di Castello, Battipaglia, Monopoli, Marsala, Olbia e i 14 Comuni dell’Ambito Territoriale Sociale 2 Sanremese. Stanno in `frontend/src/config/comuni/demo/`, link `<indirizzo-app>/<slug>` (es. `/lerici`, `/citta-di-castello`). Sono enti reali che **non hanno aderito**: la pagina iniziale mostra "Versione dimostrativa" con l'avviso, la scritta "In collaborazione con" diventa "Esempio per", l'elenco li segna "demo" e l'anteprima WhatsApp dice "(versione dimostrativa)". I recapiti vengono dai siti ufficiali (settembre 2026 per le prime 20 demo, dicembre 2026 per il Sanremese) e vanno riverificati. Nessuno stemma ufficiale.
 - Per nasconderli (es. nella versione ufficiale): variabile `EXPO_PUBLIC_COMUNI_DEMO=no` su Netlify.
 - Quando uno aderisce: sposta il file da `demo/` a `comuni/`, togli `dimostrativo: true`, aggiungilo a `COMUNI_ADERENTI` in `comuni/index.ts` e toglilo da `demo/index.ts`.
 
 Funziona anche con un sottodominio (`erba.tutelapp.it`) quando ci sarà un dominio proprio.
 **Primo accesso:** con il link semplice (senza Comune) l'app apre "Benvenuto in TutelApp" con la ricerca del Comune; con il link dedicato va dritta al Comune. L'app ricorda l'ultimo Comune scelto. In fondo alla pagina iniziale c'è "Scegli il tuo Comune" (pagina `/comuni`), utile anche nelle demo.
-La pagina `/comuni` ha una ricerca (nome, provincia, regione, anche i paesi delle Unioni) e raggruppa gli enti per regione: pensata per centinaia di Comuni.
+La pagina `/comuni` ha una ricerca per nome, provincia, regione, ambito sociale o paese di un’Unione e raggruppa gli enti per regione: pensata per centinaia di Comuni.
 
 **Anteprima su WhatsApp/email:** ogni link mostra "TutelApp · Comune di …" con un'immagine nei colori del Comune (`frontend/public/og/<slug>.png`). Le pagine di anteprima vengono create da `yarn build`. Per un nuovo Comune basta aggiungere la sua immagine 1200×630 in `public/og/`; se manca, viene usata quella generica.
 

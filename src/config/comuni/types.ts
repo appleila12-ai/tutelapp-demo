@@ -45,6 +45,8 @@ export type ComuneConfig = {
   provincia: string;
   /** Regione: usata come regione predefinita in tutta l'app */
   regione: string;
+  /** Ambito territoriale sociale, quando disponibile. */
+  ambitoSociale?: string;
   /** Per le Unioni: i Comuni aderenti con i recapiti del municipio */
   paesi?: Paese[];
 
