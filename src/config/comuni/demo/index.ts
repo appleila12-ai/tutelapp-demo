@@ -26,6 +26,21 @@ import { monopoli } from "./monopoli";
 import { marsala } from "./marsala";
 import { olbia } from "./olbia";
 
+import { badalucco } from "./badalucco";
+import { bajardo } from "./bajardo";
+import { castellaro } from "./castellaro";
+import { ceriana } from "./ceriana";
+import { moliniDiTriora } from "./molini-di-triora";
+import { montaltoCarpasio } from "./montalto-carpasio";
+import { ospedaletti } from "./ospedaletti";
+import { pompeiana } from "./pompeiana";
+import { rivaLigure } from "./riva-ligure";
+import { sanremo } from "./sanremo";
+import { santoStefanoAlMare } from "./santo-stefano-al-mare";
+import { taggia } from "./taggia";
+import { terzorio } from "./terzorio";
+import { triora } from "./triora";
+
 export const COMUNI_DEMO: ComuneConfig[] = [
   lerici,
   chiavari,
@@ -47,4 +62,18 @@ export const COMUNI_DEMO: ComuneConfig[] = [
   monopoli,
   marsala,
   olbia,
+  badalucco,
+  bajardo,
+  castellaro,
+  ceriana,
+  moliniDiTriora,
+  montaltoCarpasio,
+  ospedaletti,
+  pompeiana,
+  rivaLigure,
+  sanremo,
+  santoStefanoAlMare,
+  taggia,
+  terzorio,
+  triora,
 ];

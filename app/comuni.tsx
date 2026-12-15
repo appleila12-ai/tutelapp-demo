@@ -1,6 +1,6 @@
-// Scegli il tuo Comune — elenco degli enti che offrono TutelApp.
+// Scegli il tuo Comune — elenco degli enti disponibili in TutelApp.
 // Pensato per crescere fino a centinaia di Comuni:
-//  - ricerca per nome, provincia o regione (senza badare ad accenti e maiuscole);
+//  - ricerca per nome, provincia, regione o ambito sociale;
 //  - cercando un paese che fa parte di un'Unione (es. "Mombaruzzo") si trova
 //    l'Unione, e il paese viene già impostato come "il tuo Comune";
 //  - elenco raggruppato per regione, in ordine alfabetico.
@@ -51,7 +51,9 @@ function cerca(query: string): Risultato[] {
 
   const risultati: Risultato[] = [];
   for (const c of tutti) {
-    const campi = [c.nome, c.nomeBreve, c.provincia, c.regione].map(norm);
+    const ambito = c.ambitoSociale ?? "";
+    const siglaAmbito = ambito.replace(/^Ambito Territoriale Sociale\b/i, "ATS");
+    const campi = [c.nome, c.nomeBreve, c.provincia, c.regione, ambito, siglaAmbito].map(norm);
     if (campi.some((f) => f.includes(q))) {
       risultati.push({ comune: c });
       continue;
@@ -138,8 +140,8 @@ export default function ScegliComune() {
             <>
               <Text style={styles.title}>Scegli il tuo Comune</Text>
               <Text style={styles.lead}>
-                TutelApp è offerta dal tuo Comune: scegliendolo trovi i contatti, gli
-                sportelli e i servizi del tuo territorio. I tuoi dati restano separati
+                Scegli il tuo Comune per trovare i contatti, gli sportelli e i servizi del
+                tuo territorio. I tuoi dati restano separati
                 per ogni Comune.
               </Text>
             </>
@@ -153,13 +155,13 @@ export default function ScegliComune() {
             <TextInput
               value={query}
               onChangeText={setQuery}
-              placeholder="Cerca il tuo Comune, la provincia o la regione"
+              placeholder="Cerca Comune, provincia, regione o ambito sociale"
               placeholderTextColor={colors.onSurfaceTertiary}
               style={styles.searchInput}
               autoCorrect={false}
               autoCapitalize="none"
               returnKeyType="search"
-              accessibilityLabel="Cerca il tuo Comune"
+              accessibilityLabel="Cerca Comune, provincia, regione o ambito sociale"
               testID="comuni-search"
             />
             {query ? (
@@ -176,7 +178,7 @@ export default function ScegliComune() {
           <Text style={styles.count} testID="comuni-count">
             {query
               ? `${risultati.length} ${risultati.length === 1 ? "risultato" : "risultati"}`
-              : `${COMUNI.length} enti aderenti`}
+              : `${COMUNI.length} enti disponibili`}
           </Text>
         </View>
 
@@ -213,7 +215,7 @@ export default function ScegliComune() {
                           ? `Comprende ${r.paese} · ${c.provincia}`
                           : c.tipo === "unione" && c.paesi
                             ? `${c.paesi.length} Comuni · ${c.provincia}`
-                            : `Provincia di ${c.provincia}`}
+                            : c.ambitoSociale ?? `Provincia di ${c.provincia}`}
                         {c.dimostrativo ? " · demo" : ""}
                       </Text>
                     </View>
